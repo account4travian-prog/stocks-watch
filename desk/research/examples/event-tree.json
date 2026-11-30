@@ -1,0 +1,18 @@
+{
+  "event": "Illustrative guidance update", "reviewAt": "2026-11-25T11:00:00-05:00",
+  "asOf": "2026-11-25T09:30:00-05:00", "source": "Synthetic analyst exercise. No announcement assumed to be scheduled.",
+  "branches": [
+    {"when": "Guidance confirmed", "p": 0.6, "terminalPrice": 162,
+     "response": "Check the disclosed revenue range against the base case."},
+    {"when": "Guidance reduced", "p": 0.4, "next": {
+      "event": "Customer explanation", "reviewAt": "2026-11-25T13:00:00-05:00",
+      "asOf": "2026-11-25T09:30:00-05:00", "source": "Synthetic conditional assumptions.",
+      "branches": [
+        {"when":"Shipment delay with a firm new delivery date","p":0.25,"terminalPrice":150,
+         "response":"Recheck timing and cash collection against the customer's filing."},
+        {"when":"Order canceled","p":0.75,"terminalPrice":115,
+         "response":"Recalculate the loss budget and revise expected cash flows."}
+      ]
+    }}
+  ]
+}

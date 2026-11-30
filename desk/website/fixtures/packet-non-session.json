@@ -1,0 +1,4 @@
+{
+  "session": "2026-11-28",
+  "calendar": {"session": "2026-11-28", "isSession": false, "note": "Synthetic non-session fixture for the T3-F7 session-gate regression test (stands in for the operator packet of the same date, which is not shipped).", "previousSession": "2026-11-27", "nextSession": "2026-11-30"}
+}

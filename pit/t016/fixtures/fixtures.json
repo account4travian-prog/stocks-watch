@@ -1,0 +1,379 @@
+{
+  "derived_from": "PIT-REPLAY-DESIGN.md section 6 text alone; expectations computed by t016/build_fixtures.py with independent Fraction arithmetic (no pit.worker / pit.worker_v2 imports; worker_v2.py never read by Arm B)",
+  "fixture_set": "t016-spec-fidelity-v1",
+  "fixtures": [
+    {
+      "derivation_note": "From section 6 text alone: sorted pattern returns put rank 26 inside the -4% block (ranks 1-36) and rank 227 inside the +5% block (ranks 217-252); lo = 200_000_000*(1-4/100) = 192_000_000, hi = 200_000_000*(1+5/100) = 210_000_000. Expectation recomputed from the written slice file's own entries by independent Fraction arithmetic (build_fixtures.py, no pit imports) and matched the hand values.",
+      "discrimination": "expected v2 band [192.00, 210.00] brackets spot 200.00 at return scale; v1 level-band sits at lagged historical levels (see v1_level_band) and must differ on both ends",
+      "expected": {
+        "hi": {
+          "den": 1,
+          "num": 210000000
+        },
+        "lo": {
+          "den": 1,
+          "num": 192000000
+        }
+      },
+      "horizon": 1,
+      "id": "a-trending",
+      "kind": "synthetic-trending",
+      "origin_session": "2024-12-19",
+      "pattern": "returns r_i = P[i mod 7], P = [-4%, -2%, 0%, +1%, +2%, +3%, +5%] (36 full cycles, mean +0.714%); parent spot_int_i = 100_000_000 + 390_000*i micro-USD (100.00 -> 197.89 upward trend); settled_i = spot_int_i * (1 + r_i) exactly",
+      "q10_return": {
+        "den": 25,
+        "num": -1
+      },
+      "q90_return": {
+        "den": 20,
+        "num": 1
+      },
+      "ranks": {
+        "n": 252,
+        "q10_rank_1based": 26,
+        "q90_rank_1based": 227
+      },
+      "slice_path": "t016/fixtures/slice-trending.json",
+      "spot_int": 200000000,
+      "v1_level_band": {
+        "hi": {
+          "den": 1,
+          "num": 189365500
+        },
+        "lo": {
+          "den": 1,
+          "num": 110453600
+        }
+      }
+    },
+    {
+      "derivation_note": "From section 6 text alone: every return is 0, so q10 = q90 = 0 and lo = hi = spot = 150_000_000 exactly. Recomputed from the written slice file by independent Fraction arithmetic.",
+      "discrimination": "flat makes both definitions coincide: v1 level-band == expected == spot; v1 PASSING this fixture is expected and confirms the fixture is not trivially anti-v1",
+      "expected": {
+        "hi": {
+          "den": 1,
+          "num": 150000000
+        },
+        "lo": {
+          "den": 1,
+          "num": 150000000
+        }
+      },
+      "horizon": 1,
+      "id": "c-flat",
+      "kind": "synthetic-flat",
+      "origin_session": "2024-12-19",
+      "pattern": "all 252 returns exactly 0 (settled == spot_int == 150_000_000 for every entry)",
+      "q10_return": {
+        "den": 1,
+        "num": 0
+      },
+      "q90_return": {
+        "den": 1,
+        "num": 0
+      },
+      "ranks": {
+        "n": 252,
+        "q10_rank_1based": 26,
+        "q90_rank_1based": 227
+      },
+      "slice_path": "t016/fixtures/slice-flat.json",
+      "spot_int": 150000000,
+      "v1_level_band": {
+        "hi": {
+          "den": 1,
+          "num": 150000000
+        },
+        "lo": {
+          "den": 1,
+          "num": 150000000
+        }
+      }
+    },
+    {
+      "derivation_note": "From section 6 text alone: slice JSON parsed directly by build_fixtures.py (no pit imports); each entry return = settled_num/settled_den / spot_int - 1 as an exact Fraction; returns sorted ascending; q10 = rank-26 value, q90 = rank-227 value (ceil(0.10*252), ceil(0.90*252)); expected lo = spot*(1+q10), hi = spot*(1+q90) with spot = the slice's own spot.close_int.",
+      "expected": {
+        "hi": {
+          "den": 59873,
+          "num": 9702584520000
+        },
+        "lo": {
+          "den": 44699,
+          "num": 5230127670000
+        }
+      },
+      "horizon": 21,
+      "id": "b-split-2024-06-28-h21",
+      "kind": "real-split-crossed",
+      "lookback_span": {
+        "parent_max": "2024-05-29",
+        "parent_min": "2023-05-30",
+        "parents_post_split": 0,
+        "parents_pre_split": 252,
+        "returns_crossing_split": 14,
+        "target_max": "2024-06-28",
+        "target_min": "2023-06-29"
+      },
+      "origin_session": "2024-06-28",
+      "q10_return": {
+        "den": 89398,
+        "num": -4727
+      },
+      "q90_return": {
+        "den": 59873,
+        "num": 18665
+      },
+      "ranks": {
+        "n": 252,
+        "q10_rank_1based": 26,
+        "q90_rank_1based": 227
+      },
+      "sanity": {
+        "assertion": "band/spot ratios equal the q10/q90 lookback returns exactly and lie inside [min, max] of the lookback returns: the expected band is in current (origin) units at return scale, NOT off by the split factor",
+        "hi_over_spot_minus_1": {
+          "den": 59873,
+          "num": 18665
+        },
+        "lo_over_spot_minus_1": {
+          "den": 89398,
+          "num": -4727
+        },
+        "lookback_return_max": {
+          "den": 92479,
+          "num": 43101
+        },
+        "lookback_return_min": {
+          "den": 95002,
+          "num": -15325
+        }
+      },
+      "slice_path": "build/data/slices-phase3/997f565b1b74b5a28dc2431a1fb8258bdf8c06d632bbe673a28297c1c21cc437.json",
+      "split": "10:1 split effective 2024-06-10",
+      "spot_int": 123540000,
+      "v1_level_band": {
+        "hi": {
+          "den": 1,
+          "num": 953860000
+        },
+        "lo": {
+          "den": 1,
+          "num": 425540000
+        }
+      }
+    },
+    {
+      "derivation_note": "From section 6 text alone: slice JSON parsed directly by build_fixtures.py (no pit imports); each entry return = settled_num/settled_den / spot_int - 1 as an exact Fraction; returns sorted ascending; q10 = rank-26 value, q90 = rank-227 value (ceil(0.10*252), ceil(0.90*252)); expected lo = spot*(1+q10), hi = spot*(1+q90) with spot = the slice's own spot.close_int.",
+      "expected": {
+        "hi": {
+          "den": 59873,
+          "num": 8972966500000
+        },
+        "lo": {
+          "den": 92669,
+          "num": 9954945250000
+        }
+      },
+      "horizon": 21,
+      "id": "b-split-2024-07-24-h21",
+      "kind": "real-split-crossed",
+      "lookback_span": {
+        "parent_max": "2024-06-24",
+        "parent_min": "2023-06-23",
+        "parents_post_split": 10,
+        "parents_pre_split": 242,
+        "returns_crossing_split": 21,
+        "target_max": "2024-07-24",
+        "target_min": "2023-07-25"
+      },
+      "origin_session": "2024-07-24",
+      "q10_return": {
+        "den": 92669,
+        "num": -5536
+      },
+      "q90_return": {
+        "den": 59873,
+        "num": 18665
+      },
+      "ranks": {
+        "n": 252,
+        "q10_rank_1based": 26,
+        "q90_rank_1based": 227
+      },
+      "sanity": {
+        "assertion": "band/spot ratios equal the q10/q90 lookback returns exactly and lie inside [min, max] of the lookback returns: the expected band is in current (origin) units at return scale, NOT off by the split factor",
+        "hi_over_spot_minus_1": {
+          "den": 59873,
+          "num": 18665
+        },
+        "lo_over_spot_minus_1": {
+          "den": 92669,
+          "num": -5536
+        },
+        "lookback_return_max": {
+          "den": 92479,
+          "num": 43101
+        },
+        "lookback_return_min": {
+          "den": 95002,
+          "num": -15325
+        }
+      },
+      "slice_path": "build/data/slices-phase3/7c81d06e6ff60b8518bb743272fadae4538e41f8b2295dfd6609cdbb6d622578.json",
+      "split": "10:1 split effective 2024-06-10",
+      "spot_int": 114250000,
+      "v1_level_band": {
+        "hi": {
+          "den": 1,
+          "num": 1150000000
+        },
+        "lo": {
+          "den": 1,
+          "num": 423880000
+        }
+      }
+    },
+    {
+      "derivation_note": "From section 6 text alone: slice JSON parsed directly by build_fixtures.py (no pit imports); each entry return = settled_num/settled_den / spot_int - 1 as an exact Fraction; returns sorted ascending; q10 = rank-26 value, q90 = rank-227 value (ceil(0.10*252), ceil(0.90*252)); expected lo = spot*(1+q10), hi = spot*(1+q90) with spot = the slice's own spot.close_int.",
+      "expected": {
+        "hi": {
+          "den": 28917,
+          "num": 7719664270000
+        },
+        "lo": {
+          "den": 12137,
+          "num": 2470845908000
+        }
+      },
+      "horizon": 21,
+      "id": "b-split-2021-08-23-h21",
+      "kind": "real-split-crossed",
+      "lookback_span": {
+        "parent_max": "2021-07-23",
+        "parent_min": "2020-07-24",
+        "parents_post_split": 4,
+        "parents_pre_split": 248,
+        "returns_crossing_split": 21,
+        "target_max": "2021-08-23",
+        "target_min": "2020-08-24"
+      },
+      "origin_session": "2021-08-23",
+      "q10_return": {
+        "den": 60685,
+        "num": -4422
+      },
+      "q90_return": {
+        "den": 57834,
+        "num": 12479
+      },
+      "ranks": {
+        "n": 252,
+        "q10_rank_1based": 26,
+        "q90_rank_1based": 227
+      },
+      "sanity": {
+        "assertion": "band/spot ratios equal the q10/q90 lookback returns exactly and lie inside [min, max] of the lookback returns: the expected band is in current (origin) units at return scale, NOT off by the split factor",
+        "hi_over_spot_minus_1": {
+          "den": 57834,
+          "num": 12479
+        },
+        "lo_over_spot_minus_1": {
+          "den": 60685,
+          "num": -4422
+        },
+        "lookback_return_max": {
+          "den": 56063,
+          "num": 18566
+        },
+        "lookback_return_min": {
+          "den": 54657,
+          "num": -8284
+        }
+      },
+      "slice_path": "build/data/slices-phase3/bb506f8b689827b09df2aeca29c036bec22e45edf31f700bbafaed1dd53e146f.json",
+      "split": "4:1 split effective 2021-07-20",
+      "spot_int": 219580000,
+      "v1_level_band": {
+        "hi": {
+          "den": 1,
+          "num": 782320000
+        },
+        "lo": {
+          "den": 1,
+          "num": 505510000
+        }
+      }
+    },
+    {
+      "derivation_note": "From section 6 text alone: slice JSON parsed directly by build_fixtures.py (no pit imports); each entry return = settled_num/settled_den / spot_int - 1 as an exact Fraction; returns sorted ascending; q10 = rank-26 value, q90 = rank-227 value (ceil(0.10*252), ceil(0.90*252)); expected lo = spot*(1+q10), hi = spot*(1+q90) with spot = the slice's own spot.close_int.",
+      "expected": {
+        "hi": {
+          "den": 1119,
+          "num": 233707577600
+        },
+        "lo": {
+          "den": 417,
+          "num": 75906880000
+        }
+      },
+      "horizon": 5,
+      "id": "b-split-2021-07-27-h5",
+      "kind": "real-split-crossed",
+      "lookback_span": {
+        "parent_max": "2021-07-20",
+        "parent_min": "2020-07-21",
+        "parents_post_split": 1,
+        "parents_pre_split": 251,
+        "returns_crossing_split": 5,
+        "target_max": "2021-07-27",
+        "target_min": "2020-07-28"
+      },
+      "origin_session": "2021-07-27",
+      "q10_return": {
+        "den": 20433,
+        "num": -1069
+      },
+      "q90_return": {
+        "den": 27975,
+        "num": 2443
+      },
+      "ranks": {
+        "n": 252,
+        "q10_rank_1based": 26,
+        "q90_rank_1based": 227
+      },
+      "sanity": {
+        "assertion": "band/spot ratios equal the q10/q90 lookback returns exactly and lie inside [min, max] of the lookback returns: the expected band is in current (origin) units at return scale, NOT off by the split factor",
+        "hi_over_spot_minus_1": {
+          "den": 27975,
+          "num": 2443
+        },
+        "lo_over_spot_minus_1": {
+          "den": 20433,
+          "num": -1069
+        },
+        "lookback_return_max": {
+          "den": 2089,
+          "num": 338
+        },
+        "lookback_return_min": {
+          "den": 55367,
+          "num": -8994
+        }
+      },
+      "slice_path": "build/data/slices-phase3/8444b9243dd4276b9592f34c3a96761e7c624595f1c7b3b6742c9e2723ca8fae.json",
+      "split": "4:1 split effective 2021-07-20",
+      "spot_int": 192080000,
+      "v1_level_band": {
+        "hi": {
+          "den": 1,
+          "num": 737090000
+        },
+        "lo": {
+          "den": 1,
+          "num": 493920000
+        }
+      }
+    }
+  ],
+  "rule": "lo = spot*(1+q10), hi = spot*(1+q90); q from nearest-rank on sorted lookback returns, ranks ceil(0.10*252)=26 and ceil(0.90*252)=227 (1-based); entry return = settled_num/settled_den/spot_int - 1"
+}

@@ -1,0 +1,27 @@
+{
+  "hand": {
+    "brier": "0.16",
+    "bucket": "Base",
+    "bucket_index": 2,
+    "covered": false,
+    "interval80": 4200000.0,
+    "rps": 0.04,
+    "up": 0
+  },
+  "horizon": 1,
+  "origin": "2025-02-05",
+  "receipt_text": "RECEIPT  run=run-1  origin=2025-02-05  horizon=1\nRule: pm-reference-v1   Cutoff (us UTC): 1738814400000000\nInstrument: INST-DELTA-RCP   Spot (origin close): $95.100000 (95100000 micro-USD)\nSlice: b98fd764463961b517e4f77ae699c7f01ca32785899c498335348acafe05fdce.json  slice_id=b98fd764463961b517e4f77ae699c7f01ca32785899c498335348acafe05fdce\nSlice hash verified: True (recomputed sha256 of file bytes)\nSlice contents: 23 visible closes (2025-01-06..2025-02-05), 0 visible actions, calendar of 30 sessions as known at cutoff, 0 knowable gaps.\nParent returns: 5 settled returns (required 5).\n  parent 2025-01-29 -> target 2025-01-30: spot $93.700000, settled $96.800000, return +3.3084%\n  parent 2025-01-30 -> target 2025-01-31: spot $96.800000, settled $95.200000, return -1.6529%\n  parent 2025-01-31 -> target 2025-02-03: spot $95.200000, settled $93.600000, return -1.6807%\n  parent 2025-02-03 -> target 2025-02-04: spot $93.600000, settled $96.700000, return +3.3120%\n  parent 2025-02-04 -> target 2025-02-05: spot $96.700000, settled $95.100000, return -1.6546%\nRecomputed bucket counts: [0, 0, 3, 2, 0] (stored: [0, 0, 3, 2, 0]; match: True)\nRecomputed P(up): 2/5 strictly positive; serialized p_up_units=400000 (stored: 400000; match: True)\nRecomputed band80: [$93.600000, $96.800000] (stored lo=93600000/1, hi=96800000/1; match: True)\nProbability units (x1e6): [0, 0, 600000, 400000, 0] (stored: [0, 0, 600000, 400000, 0])\nTarget session: 2025-02-06\nScore v1 (original): outcome close $93.500000 (eligible 1738897200000000), settled in origin units $93.500000; realized bucket Base; RPS=0.040000 (stored 0.04), Brier=0.16 (stored 0.16), interval80=4200000.0000 (stored 4200000.0), covered=False.",
+  "settled_den": 1,
+  "settled_num": 93500000,
+  "spot_int": 95100000,
+  "stored": {
+    "brier": "0.16",
+    "bucket": "Base",
+    "bucket_index": 2,
+    "covered": false,
+    "interval80": 4200000.0,
+    "rps": 0.04,
+    "up": 0
+  },
+  "target_session": "2025-02-06"
+}

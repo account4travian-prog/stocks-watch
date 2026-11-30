@@ -1,0 +1,283 @@
+{
+  "trials": [
+    "T-013",
+    "T-014"
+  ],
+  "first": "2024-11-20",
+  "through": "2026-11-24",
+  "snapshotSha256": "e881419a41f16a2673a10f66a6af1c52ffb332ab15309b859749d064837e319b",
+  "scores": {
+    "1": {
+      "n": 503,
+      "nonOverlapping": 503,
+      "nvdaPairedRpsGainCI95": [
+        -0.00021564548633167986,
+        0.002475794916077619
+      ],
+      "assets": {
+        "SPY": {
+          "challenger": {
+            "rps": 0.011306062197210054,
+            "brier": 0.25026232367053497,
+            "coverage80": 0.8091451292246521,
+            "intervalScorePct": 3.6640153775111135
+          },
+          "base": {
+            "rps": 0.011760768846232192,
+            "brier": 0.2496740237586825,
+            "coverage80": 0.7833001988071571,
+            "intervalScorePct": 3.7875180238733344
+          }
+        },
+        "SOXX": {
+          "challenger": {
+            "rps": 0.08818579486965634,
+            "brier": 0.24683522123509732,
+            "coverage80": 0.7833001988071571,
+            "intervalScorePct": 10.195559315207664
+          },
+          "base": {
+            "rps": 0.0903825304190228,
+            "brier": 0.24655576555782488,
+            "coverage80": 0.7335984095427436,
+            "intervalScorePct": 10.698871069359335
+          }
+        },
+        "NVDA": {
+          "challenger": {
+            "rps": 0.08934296110589732,
+            "brier": 0.25154898787460334,
+            "coverage80": 0.7813121272365805,
+            "intervalScorePct": 10.406202166067464
+          },
+          "base": {
+            "rps": 0.0904134081565033,
+            "brier": 0.2510001091961709,
+            "coverage80": 0.8230616302186878,
+            "intervalScorePct": 10.666826673061799
+          }
+        }
+      }
+    },
+    "5": {
+      "n": 499,
+      "nonOverlapping": 100,
+      "nvdaPairedRpsGainCI95": [
+        -0.0016798051516044314,
+        0.0051383015600794035
+      ],
+      "assets": {
+        "SPY": {
+          "challenger": {
+            "rps": 0.060596882869240996,
+            "brier": 0.2511434378775889,
+            "coverage80": 0.811623246492986,
+            "intervalScorePct": 7.237192629119609
+          },
+          "base": {
+            "rps": 0.06298661192377193,
+            "brier": 0.24783543687273757,
+            "coverage80": 0.779559118236473,
+            "intervalScorePct": 7.702282869348448
+          }
+        },
+        "SOXX": {
+          "challenger": {
+            "rps": 0.1733770709897698,
+            "brier": 0.24824447009691322,
+            "coverage80": 0.7775551102204409,
+            "intervalScorePct": 20.57786839470566
+          },
+          "base": {
+            "rps": 0.17307268030328743,
+            "brier": 0.2454155839393578,
+            "coverage80": 0.7134268537074149,
+            "intervalScorePct": 21.886367621101954
+          }
+        },
+        "NVDA": {
+          "challenger": {
+            "rps": 0.1803061931427109,
+            "brier": 0.25262947091166993,
+            "coverage80": 0.779559118236473,
+            "intervalScorePct": 21.56161767594368
+          },
+          "base": {
+            "rps": 0.1818555837266624,
+            "brier": 0.2509748174858158,
+            "coverage80": 0.8196392785571143,
+            "intervalScorePct": 22.39401412485779
+          }
+        }
+      }
+    },
+    "21": {
+      "n": 483,
+      "nonOverlapping": 23,
+      "nvdaPairedRpsGainCI95": [
+        2.6542821708310343e-05,
+        0.00737365148421467
+      ],
+      "assets": {
+        "SPY": {
+          "challenger": {
+            "rps": 0.12930295900392813,
+            "brier": 0.24119552650232878,
+            "coverage80": 0.7908902691511387,
+            "intervalScorePct": 14.722408461469092
+          },
+          "base": {
+            "rps": 0.13876683506870285,
+            "brier": 0.24061988302720802,
+            "coverage80": 0.7536231884057971,
+            "intervalScorePct": 16.118616923912857
+          }
+        },
+        "SOXX": {
+          "challenger": {
+            "rps": 0.22528846799404173,
+            "brier": 0.2438223676180425,
+            "coverage80": 0.6915113871635611,
+            "intervalScorePct": 49.95692503187852
+          },
+          "base": {
+            "rps": 0.22475543551616647,
+            "brier": 0.2420346795454624,
+            "coverage80": 0.6273291925465838,
+            "intervalScorePct": 50.76900245908864
+          }
+        },
+        "NVDA": {
+          "challenger": {
+            "rps": 0.23395059644194235,
+            "brier": 0.26765882713436057,
+            "coverage80": 0.8033126293995859,
+            "intervalScorePct": 45.8007468740691
+          },
+          "base": {
+            "rps": 0.23779603823068224,
+            "brier": 0.26856536025575034,
+            "coverage80": 0.8467908902691511,
+            "intervalScorePct": 45.356068868540184
+          }
+        }
+      }
+    }
+  },
+  "portfolios": {
+    "10": {
+      "cash": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 100.0,
+        "maxDrawdownPct": 0.0,
+        "meanInvestedPct": 0.0,
+        "modeledCostsDollars": 0.0,
+        "turnoverVsStartingEquity": 0.0,
+        "choices": {}
+      },
+      "SPY": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 122.85365310569742,
+        "maxDrawdownPct": 19.907900070126296,
+        "meanInvestedPct": 99.81398133791554,
+        "modeledCostsDollars": 0.09969120410156251,
+        "turnoverVsStartingEquity": 0.996912041015625,
+        "choices": {}
+      },
+      "NVDA": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 96.26303157476364,
+        "maxDrawdownPct": 42.78628314980823,
+        "meanInvestedPct": 99.87930725300012,
+        "modeledCostsDollars": 0.09976580407714845,
+        "turnoverVsStartingEquity": 0.9976580407714845,
+        "choices": {}
+      },
+      "atlas": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 106.07802930155727,
+        "maxDrawdownPct": 10.359401583639317,
+        "meanInvestedPct": 47.803217544287605,
+        "modeledCostsDollars": 0.2578796107177735,
+        "turnoverVsStartingEquity": 2.5787961071777343,
+        "choices": {
+          "half_market": 95,
+          "cash": 5
+        }
+      },
+      "half_SPY": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 111.35724399079768,
+        "maxDrawdownPct": 10.359401583639317,
+        "meanInvestedPct": 50.37864207444306,
+        "modeledCostsDollars": 0.0645709719848633,
+        "turnoverVsStartingEquity": 0.6457097198486328,
+        "choices": {}
+      }
+    },
+    "30": {
+      "cash": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 100.0,
+        "maxDrawdownPct": 0.0,
+        "meanInvestedPct": 0.0,
+        "modeledCostsDollars": 0.0,
+        "turnoverVsStartingEquity": 0.0,
+        "choices": {}
+      },
+      "SPY": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 122.65427069749428,
+        "maxDrawdownPct": 19.94631428946896,
+        "meanInvestedPct": 99.99133553474006,
+        "modeledCostsDollars": 0.29907361230468754,
+        "turnoverVsStartingEquity": 0.996912041015625,
+        "choices": {}
+      },
+      "NVDA": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 96.06939293073124,
+        "maxDrawdownPct": 42.807027540004746,
+        "meanInvestedPct": 99.92380876587428,
+        "modeledCostsDollars": 0.2988493622131348,
+        "turnoverVsStartingEquity": 0.9961645407104492,
+        "choices": {}
+      },
+      "atlas": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 107.59054662169274,
+        "maxDrawdownPct": 10.37483854325153,
+        "meanInvestedPct": 48.340247217570926,
+        "modeledCostsDollars": 0.4738914418945313,
+        "turnoverVsStartingEquity": 1.5796381396484376,
+        "choices": {
+          "half_market": 96,
+          "cash": 4
+        }
+      },
+      "half_SPY": {
+        "entry": "2024-11-21",
+        "lastOpen": "2026-11-20",
+        "endingDollars": 111.26201567494651,
+        "maxDrawdownPct": 10.37483854325153,
+        "meanInvestedPct": 50.28729693007947,
+        "modeledCostsDollars": 0.18927549591064458,
+        "turnoverVsStartingEquity": 0.6309183197021485,
+        "choices": {}
+      }
+    }
+  },
+  "primaryRpsImprovementPct": 0.8519895579782277,
+  "forecastResearchFloorMet": false,
+  "retailPolicyCriterionMet": false,
+  "status": "Retrospective research; live adoption requires prospective paired evidence."
+}

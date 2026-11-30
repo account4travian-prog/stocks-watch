@@ -1,0 +1,1 @@
+{"bindings":[{"class_name":"FeedStore","name":"FEED","type":"durable_object_namespace"}],"compatibility_date":"2025-01-01","main_module":"worker.js","observability":{"enabled":true}}

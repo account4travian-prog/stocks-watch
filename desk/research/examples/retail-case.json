@@ -1,0 +1,7 @@
+{
+  "equity": 100, "shares": 0.150, "referencePrice": 155.38,
+  "referenceAt": "2026-11-25T09:30:00-05:00", "referenceKind": "hypothetical",
+  "referenceSource": "What-if opening price equal to the archived issue close. This is an assumption, not a fill.",
+  "lossBudget": 5, "gainGoal": 2, "stressDropPct": 20,
+  "maxStockPct": 25, "allowAdds": false, "costBps": 10
+}

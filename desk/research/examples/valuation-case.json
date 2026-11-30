@@ -1,0 +1,12 @@
+{
+  "symbol": "ILLUSTRATION", "asOf": "2026-11-24",
+  "source": "Synthetic valuation inputs in USD millions; no company estimate.",
+  "annualFcffMillions": 100, "netNonOperatingAssetsMillions": -50,
+  "dilutedSharesMillions": 10, "price": 95, "years": 5,
+  "waccPct": 10, "terminalGrowthPct": 0,
+  "scenarios": {
+    "contraction": {"annualFcffGrowthPct": -5, "assumption":"Margin pressure reduces annual operating cash generation."},
+    "steady": {"annualFcffGrowthPct": 0, "assumption":"Reinvestment offsets operating growth."},
+    "expansion": {"annualFcffGrowthPct": 8, "assumption":"Incremental returns exceed the cost of reinvestment."}
+  }
+}

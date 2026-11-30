@@ -1,0 +1,12 @@
+{
+  "recordType": "historical-partial",
+  "id": "NVDA-2026-11-24-PM-002",
+  "source": "02-Ledgers/forecast-ledger.md, PM-002. The recorded one-day target is the November 25 regular close.",
+  "trial": "v1.2 incumbent, historical planning extract",
+  "spotAt": "2026-11-24T16:00:00-05:00",
+  "issuedAt": "2026-11-24T22:00:00-06:00",
+  "spot": 155.38,
+  "horizons": {
+    "1d": {"pUp": 0.44, "band80": [143,168], "targetClose": "2026-11-25T16:00:00-05:00"}
+  }
+}
