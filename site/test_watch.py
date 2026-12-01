@@ -32,6 +32,7 @@ def _add_path(*candidates):
 _add_path(
     HERE,
     HERE.parent / "research",
+    HERE.parent / "desk" / "research",
     HERE.parent / "03-Paper-Trading",
     HERE.parent / "04-Research",
     *[p / "stocks-page" for p in HERE.parents],
